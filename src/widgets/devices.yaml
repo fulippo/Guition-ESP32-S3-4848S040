@@ -168,27 +168,4 @@ lvgl:
                               id: air_conditioner_page
                               animation: OUT_RIGHT
                               time: 300ms
-
-
-                    - button:
-                        id: alarm_panel_page_btn
-                        x: 305
-                        align: LEFT_MID
-                        width: 100
-                        height: 100
-                        radius: 10
-                        bg_color: color_slate_blue_gray
-                        shadow_opa: TRANSP
-                        widgets:
-                          - label:
-                              align: CENTER
-                              text_color: color_steel_blue
-                              text_font: mdi_icons_72
-                              text: "${shield_away_icon}"
-                        on_press:
-                          - lvgl.widget.hide: menu_controls_main
-                          - lvgl.page.show: 
-                              id: alarm_panel_page
-                              animation: OUT_RIGHT
-                              time: 300ms
   

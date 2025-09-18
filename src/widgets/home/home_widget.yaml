@@ -1,9 +1,10 @@
 substitutions:
 
-  weather_entity: "weather.home_assistant"
-  temperature_entity: "sensor.outside_temperature"
+  weather_entity: "weather.casa"
+  temperature_entity: "sensor.disimpegno_climatecontrol_outdoor_temperature"
   humidity_entity: "sensor.outside_humidity"
-  co2_entity: "sensor.carbon_dioxide"
+  co2_entity: "sensor.co2_signal_co2_intensity"
+  energy_entity: "sensor.shellyem_c45bbe79142d_channel_1_energy"
 
 
   lock_icon:               "\U0000e92e"
@@ -21,6 +22,7 @@ substitutions:
   temperature_icon:        "\U0000e939" 
   illumination:            "\U0000e92f" # lux
   lightbulb_icon:          "\U0000e908"
+  vacuum_icon:             "\U0000e922"
 
 globals:
   - id: display_lock
@@ -196,11 +198,21 @@ lvgl:
                   text_color: color_steel_blue
                   text_font: icons_24
 
+              # Vacuum status
+              - label:
+                  id: vacuum_status
+                  align: RIGHT_MID
+                  x: -180
+                  y: 2
+                  text: "${vacuum_icon}"
+                  text_color: color_steel_blue
+                  text_font: icons_24
+
               # Lock status
               - label:
                   id: lock_status
                   align: RIGHT_MID
-                  x: -180
+                  x: -220
                   text: "${lock_icon}"
                   text_color: color_steel_blue
                   text_font: icons_24
@@ -214,9 +226,9 @@ lvgl:
                   text_color: color_steel_blue
                   text_font: mdi_icons_24
 
-        # time
+        # energy
         - obj:
-            id: home_bg_weather_time
+            id: home_bg_energy
             x: 20
             y: 80
             width: 220
@@ -232,11 +244,11 @@ lvgl:
             widgets:
 
               - label:
-                  id: display_time
+                  id: energy_kwh
                   align: CENTER
                   text_font: nunito_64
                   text_color: color_misty_blue
-                  text: "23:59"
+                  text: "${temperature_icon} KWh"
 
         # weather
         - obj:
@@ -569,38 +581,38 @@ lvgl:
 time:
   - platform: sntp
     id: sntp_time
-    timezone: Europe/Moscow
+    timezone: Europe/Rome
     servers:
      - ntp0.ntp-servers.net
      - ntp1.ntp-servers.net
      - ntp2.ntp-servers.net
-    on_time_sync:
-      - script.execute: time_update
-    on_time:
-      - minutes: '*'
-        seconds: 0
-        then:
-          - script.execute: time_update
+    # on_time_sync:
+    #   - script.execute: time_update
+    # on_time:
+    #   - minutes: '*'
+    #     seconds: 0
+    #     then:
+    #       - script.execute: time_update
 
 script:
 
-  - id: time_update
-    then:
-      - lvgl.label.update:
-          id: display_time
-          text: !lambda |-
-            static char time_buf[16];
-            auto now = id(sntp_time).now();            
-            snprintf(time_buf, sizeof(time_buf), "%02d:%02d", now.hour, now.minute);
-            return time_buf;
+  # - id: time_update
+  #   then:
+  #     - lvgl.label.update:
+  #         id: display_time
+  #         text: !lambda |-
+  #           static char time_buf[16];
+  #           auto now = id(sntp_time).now();            
+  #           snprintf(time_buf, sizeof(time_buf), "%02d:%02d", now.hour, now.minute);
+  #           return time_buf;
 
-      - lvgl.label.update:
-          id: display_date
-          text: !lambda |-
-            static char date_buf[16];
-            auto now = id(sntp_time).now();
-            snprintf(date_buf, sizeof(date_buf), "%02d.%02d", now.day_of_month, now.month);
-            return date_buf;
+  #     - lvgl.label.update:
+  #         id: display_date
+  #         text: !lambda |-
+  #           static char date_buf[16];
+  #           auto now = id(sntp_time).now();
+  #           snprintf(date_buf, sizeof(date_buf), "%02d.%02d", now.day_of_month, now.month);
+  #           return date_buf;
 
   - id: weather_get_and_set_translated_state
     parameters:

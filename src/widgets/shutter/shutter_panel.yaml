@@ -118,6 +118,32 @@ lvgl:
                   text_font: nunito_16
                   text_color: color_misty_blue
                   text: "${shutter_label_name_4}"
+        - button:
+            id: ${shutter_widget_name_5}_btn
+            x: 20
+            y: 400
+            width: 210
+            height: 160
+            align: TOP_LEFT
+            bg_color: color_steel_blue
+            bg_opa: 20%
+            shadow_opa: TRANSP
+            radius: 10
+            widgets:
+              - label:
+                  id: ${shutter_widget_name_5}_shutter
+                  y: 15
+                  align: CENTER
+                  text_color: color_steel_blue
+                  text_font: icons_90
+                  text: "${shutter_close_icon}"
+
+              - label:
+                  id: ${shutter_widget_name_5}_lable_name
+                  align: TOP_MID
+                  text_font: nunito_16
+                  text_color: color_misty_blue
+                  text: "${shutter_label_name_5}"
 
 
 binary_sensor:
@@ -198,6 +224,26 @@ binary_sensor:
         - lvgl.widget.hide: menu_controls_main
         - lvgl.page.show: 
             id: ${shutter_widget_name_4}_shutter_page
+            animation: OUT_RIGHT
+            time: 300ms
+
+  - platform: lvgl
+    id: ${shutter_widget_name_5}_btn_long_sensor
+    widget: ${shutter_widget_name_5}_btn
+    on_click:
+    - min_length: 50ms
+      max_length: 500ms
+      then:
+        - homeassistant.service:
+            service: cover.toggle
+            data:
+              entity_id: "${shutter_entity_5}"
+    - min_length: 800ms
+      max_length: 3000ms
+      then:
+        - lvgl.widget.hide: menu_controls_main
+        - lvgl.page.show: 
+            id: ${shutter_widget_name_5}_shutter_page
             animation: OUT_RIGHT
             time: 300ms
 
